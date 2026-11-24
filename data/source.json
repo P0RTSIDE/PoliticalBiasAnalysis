@@ -1,6 +1,6 @@
 {
   "mode": "live-newsdata",
-  "fetchedAt": "2026-11-16T23:10:19.921Z",
+  "fetchedAt": "2026-11-24T01:27:33.787Z",
   "weeks": 20,
   "weeksCollected": 15,
   "provider": "NewsData.io (latest, 48h snapshots)",
