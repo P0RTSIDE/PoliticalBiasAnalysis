@@ -1,6 +1,5 @@
 {
   "weeks": [
-    "2026-W30",
     "2026-W31",
     "2026-W32",
     "2026-W33",
@@ -19,17 +18,17 @@
     "2026-W46",
     "2026-W47",
     "2026-W48",
-    "2026-W49"
+    "2026-W49",
+    "2026-W50"
   ],
   "categories": [
     {
       "name": "Immigration",
       "leftCoverage": 45,
       "rightCoverage": 55,
-      "totalVolume": 428,
+      "totalVolume": 444,
       "divergenceScore": 10,
       "weeklyTrend": [
-        0,
         0,
         0,
         0,
@@ -48,17 +47,17 @@
         5,
         14,
         15,
-        21
+        21,
+        25
       ]
     },
     {
       "name": "Climate",
       "leftCoverage": 84,
       "rightCoverage": 16,
-      "totalVolume": 115,
+      "totalVolume": 121,
       "divergenceScore": 68,
       "weeklyTrend": [
-        0,
         0,
         0,
         0,
@@ -77,17 +76,17 @@
         100,
         100,
         57,
-        75
+        75,
+        67
       ]
     },
     {
       "name": "Gun Control",
-      "leftCoverage": 57,
-      "rightCoverage": 43,
-      "totalVolume": 14,
-      "divergenceScore": 14,
+      "leftCoverage": 59,
+      "rightCoverage": 41,
+      "totalVolume": 17,
+      "divergenceScore": 18,
       "weeklyTrend": [
-        0,
         0,
         0,
         0,
@@ -106,17 +105,17 @@
         100,
         33,
         0,
-        100
+        100,
+        33
       ]
     },
     {
       "name": "Healthcare",
-      "leftCoverage": 36,
-      "rightCoverage": 64,
-      "totalVolume": 102,
-      "divergenceScore": 28,
+      "leftCoverage": 37,
+      "rightCoverage": 63,
+      "totalVolume": 110,
+      "divergenceScore": 26,
       "weeklyTrend": [
-        0,
         0,
         0,
         0,
@@ -135,17 +134,17 @@
         0,
         40,
         47,
-        9
+        9,
+        0
       ]
     },
     {
       "name": "Foreign Policy",
       "leftCoverage": 49,
       "rightCoverage": 51,
-      "totalVolume": 133,
+      "totalVolume": 142,
       "divergenceScore": 2,
       "weeklyTrend": [
-        0,
         0,
         0,
         0,
@@ -164,17 +163,17 @@
         9,
         11,
         33,
-        25
+        25,
+        11
       ]
     },
     {
       "name": "Economy",
       "leftCoverage": 53,
       "rightCoverage": 47,
-      "totalVolume": 569,
+      "totalVolume": 602,
       "divergenceScore": 6,
       "weeklyTrend": [
-        0,
         0,
         0,
         0,
@@ -193,17 +192,17 @@
         22,
         12,
         3,
-        21
+        21,
+        15
       ]
     },
     {
       "name": "Education",
-      "leftCoverage": 45,
-      "rightCoverage": 55,
-      "totalVolume": 396,
-      "divergenceScore": 10,
+      "leftCoverage": 46,
+      "rightCoverage": 54,
+      "totalVolume": 425,
+      "divergenceScore": 8,
       "weeklyTrend": [
-        0,
         0,
         0,
         0,
@@ -222,17 +221,17 @@
         7,
         29,
         38,
-        7
+        7,
+        3
       ]
     },
     {
       "name": "Crime",
-      "leftCoverage": 30,
-      "rightCoverage": 70,
-      "totalVolume": 30,
-      "divergenceScore": 40,
+      "leftCoverage": 24,
+      "rightCoverage": 76,
+      "totalVolume": 37,
+      "divergenceScore": 52,
       "weeklyTrend": [
-        0,
         0,
         0,
         0,
@@ -251,21 +250,21 @@
         100,
         100,
         0,
-        0
+        0,
+        100
       ]
     },
     {
       "name": "Science",
-      "leftCoverage": 56,
-      "rightCoverage": 44,
-      "totalVolume": 9,
-      "divergenceScore": 12,
+      "leftCoverage": 50,
+      "rightCoverage": 50,
+      "totalVolume": 10,
+      "divergenceScore": 0,
       "weeklyTrend": [
         0,
         0,
         0,
         0,
-        0,
         100,
         100,
         100,
@@ -279,18 +278,18 @@
         100,
         100,
         0,
+        100,
         100,
         100
       ]
     },
     {
       "name": "Local Politics",
-      "leftCoverage": 25,
-      "rightCoverage": 75,
-      "totalVolume": 101,
-      "divergenceScore": 50,
+      "leftCoverage": 24,
+      "rightCoverage": 76,
+      "totalVolume": 109,
+      "divergenceScore": 52,
       "weeklyTrend": [
-        0,
         0,
         0,
         0,
@@ -309,17 +308,17 @@
         0,
         33,
         56,
-        100
+        100,
+        75
       ]
     },
     {
       "name": "International",
-      "leftCoverage": 58,
-      "rightCoverage": 42,
-      "totalVolume": 57,
-      "divergenceScore": 16,
+      "leftCoverage": 59,
+      "rightCoverage": 41,
+      "totalVolume": 58,
+      "divergenceScore": 18,
       "weeklyTrend": [
-        0,
         0,
         0,
         0,
@@ -338,17 +337,17 @@
         20,
         33,
         33,
-        9
+        9,
+        100
       ]
     },
     {
       "name": "Religion",
-      "leftCoverage": 41,
-      "rightCoverage": 59,
-      "totalVolume": 117,
-      "divergenceScore": 18,
+      "leftCoverage": 42,
+      "rightCoverage": 58,
+      "totalVolume": 125,
+      "divergenceScore": 16,
       "weeklyTrend": [
-        0,
         0,
         0,
         0,
@@ -367,7 +366,8 @@
         20,
         9,
         78,
-        20
+        20,
+        25
       ]
     }
   ]
