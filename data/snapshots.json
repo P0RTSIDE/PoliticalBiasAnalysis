@@ -992,6 +992,68 @@
         "right": 3,
         "center": 0
       }
+    },
+    "2026-W51": {
+      "Immigration": {
+        "left": 8,
+        "right": 20,
+        "center": 0
+      },
+      "Climate": {
+        "left": 3,
+        "right": 0,
+        "center": 0
+      },
+      "Gun Control": {
+        "left": 0,
+        "right": 0,
+        "center": 0
+      },
+      "Healthcare": {
+        "left": 3,
+        "right": 12,
+        "center": 0
+      },
+      "Foreign Policy": {
+        "left": 10,
+        "right": 7,
+        "center": 0
+      },
+      "Economy": {
+        "left": 23,
+        "right": 20,
+        "center": 0
+      },
+      "Education": {
+        "left": 10,
+        "right": 26,
+        "center": 0
+      },
+      "Crime": {
+        "left": 2,
+        "right": 7,
+        "center": 0
+      },
+      "Science": {
+        "left": 1,
+        "right": 0,
+        "center": 0
+      },
+      "Local Politics": {
+        "left": 6,
+        "right": 19,
+        "center": 0
+      },
+      "International": {
+        "left": 3,
+        "right": 6,
+        "center": 0
+      },
+      "Religion": {
+        "left": 4,
+        "right": 10,
+        "center": 0
+      }
     }
   }
 }
