@@ -42,8 +42,15 @@ export default function AnalyzePage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(mode === "url" ? { url } : { text }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Analysis failed.");
+      const data = await res.json().catch(() => null);
+      if (!res.ok) {
+        throw new Error(
+          data && typeof data.error === "string"
+            ? data.error
+            : "Analysis failed. Please try again."
+        );
+      }
+      if (!data) throw new Error("Analysis failed. Please try again.");
       setResult(data as ArticleAnalysis);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Analysis failed.");

@@ -3,7 +3,6 @@ import type { ArticleAnalysis } from "@/lib/types";
 import { MAX_ANALYZE_CHARS } from "@/lib/analysis/rubric";
 import { analyzeWithLLM, isLLMConfigured } from "@/lib/analysis/llm";
 import { analyzeHeuristic } from "@/lib/analysis/heuristic";
-import { extractFromUrl } from "@/lib/analysis/extract";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -39,6 +38,7 @@ export async function POST(req: Request) {
 
   try {
     if (hasUrl) {
+      const { extractFromUrl } = await import("@/lib/analysis/extract");
       const extracted = await extractFromUrl(body.url!.trim());
       title = extracted.title;
       byline = extracted.byline;
