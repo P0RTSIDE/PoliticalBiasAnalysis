@@ -59,7 +59,7 @@ export default function AnalyzePage() {
           Article Bias Analyzer
         </p>
         <h1 className="mt-2 font-display text-3xl font-bold leading-tight text-text-primary sm:text-4xl">
-          Per-article bias, not just the publication
+          Per-article bias from the text itself
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-text-secondary">
           Publication-level ratings paint every story from an outlet with the
@@ -261,7 +261,7 @@ export default function AnalyzePage() {
           <p className="font-mono text-[11px] leading-relaxed text-text-secondary/70">
             Article-level estimate for U.S. political context. Scores reflect
             framing and emphasis in the submitted text; treat them as an
-            analytical signal, not a verdict on factual accuracy.
+            analytical signal of framing and emphasis.
           </p>
         </section>
       )}

@@ -48,8 +48,7 @@ export default function AboutPage() {
         <p className="mt-3 text-base leading-relaxed text-text-secondary">
           Blindspot Tracker maps which news topics receive uneven attention
           across the political spectrum, week by week. It is built for readers
-          who want to see patterns in who covers what, not just where individual
-          outlets sit on a bias chart.
+          who want to see patterns in who covers what across the week.
         </p>
         <WeeklyDataDisclaimer className="mt-4" />
       </header>
@@ -65,8 +64,7 @@ export default function AboutPage() {
           site calls a blindspot.
         </p>
         <p>
-          The emphasis is longitudinal. Rather than flagging a single day&apos;s
-          imbalance, the heatmap and rankings show which topics recur as
+          The emphasis is longitudinal. The heatmap and rankings show which topics recur as
           one sided blindspots across many weeks, and which categories show the
           widest split between left and right leaning coverage over the full
           window.
@@ -272,7 +270,7 @@ export default function AboutPage() {
           , which reports how many articles matching a topic appeared at
           selected outlet domains within a recent window. Historical depth
           builds as new weekly snapshots are added. Charts list only tracked
-          weeks rather than empty columns for unmeasured periods.
+          weeks. Unmeasured periods stay off the chart.
         </p>
         <p>
           An alternate pipeline can draw from the{" "}
@@ -318,8 +316,8 @@ export default function AboutPage() {
         <p>
           Coverage is collected one week at a time. Each update captures recent
           article volume at selected outlet domains and saves a weekly snapshot.
-          The charts show only those tracked weeks, not a fixed calendar window
-          with empty columns for unmeasured periods.
+          The charts show those tracked weeks. Unmeasured periods stay off the
+          calendar window.
         </p>
         <p>
           With the current NewsData.io pipeline, each run measures the last 48
@@ -431,8 +429,7 @@ export default function AboutPage() {
             Ground News
           </a>{" "}
           and the idea that readers benefit from seeing what each part of the
-          spectrum emphasizes or skips. It is an independent project and is not
-          affiliated with, endorsed by, or maintained by Ground News.
+          spectrum emphasizes or skips. It is an independent project.
         </p>
       </Section>
     </div>

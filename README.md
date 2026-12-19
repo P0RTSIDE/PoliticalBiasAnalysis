@@ -110,4 +110,4 @@ data/
 
 ## Inspiration
 
-Inspired by [Ground News](https://ground.news) and the idea that readers benefit from seeing what each part of the spectrum emphasizes or skips. Independent project; not affiliated with Ground News.
+Inspired by [Ground News](https://ground.news) and the idea that readers benefit from seeing what each part of the spectrum emphasizes or skips. Independent project.
