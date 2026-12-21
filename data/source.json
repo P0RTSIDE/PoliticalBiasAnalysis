@@ -1,8 +1,8 @@
 {
   "mode": "live-newsdata",
-  "fetchedAt": "2026-12-15T11:06:51.404Z",
+  "fetchedAt": "2026-12-21T21:55:53.200Z",
   "weeks": 20,
-  "weeksCollected": 17,
+  "weeksCollected": 18,
   "provider": "NewsData.io (latest, 48h snapshots)",
   "biasSource": "AllSides / Ad Fontes Media / Media Bias Fact Check (3-org consensus)",
   "outletCount": 10
