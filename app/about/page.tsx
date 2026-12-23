@@ -112,8 +112,8 @@ export default function AboutPage() {
           For each topic and calendar week, the site compares article volume
           from left leaning outlets against volume from right leaning outlets.
           Center outlets (Reuters, AP, BBC, and similar) appear in total volume
-          figures but do not enter the left/right split, because the question
-          here is partisan asymmetry, not overall prominence.
+          figures. The left and right split uses partisan volume, so the
+          question here is partisan asymmetry.
         </p>
         <p>Each topic-week receives one of four labels:</p>
         <ul className="space-y-2">
@@ -299,9 +299,8 @@ export default function AboutPage() {
             What a careful reader should know
           </p>
           <p className="mt-1 text-text-primary">
-            Live figures here are a proxy. Topics are matched by keyword, not by
-            a human curated story taxonomy. Counts reflect article volume per
-            domain, not deduplicated story clusters. Outlet lean comes from
+            Live figures here are a proxy. Topics are matched by keyword.
+            Counts reflect article volume per domain. Outlet lean comes from
             third party ratings applied at the publication level. Services with
             first party cross spectrum data can resolve those ambiguities more
             precisely; this site trades that precision for transparency and
@@ -351,8 +350,8 @@ export default function AboutPage() {
             <span className="font-medium text-text-primary">
               Article analyzer
             </span>
-            : unaffected. It scores individual articles and does not depend on
-            weekly coverage data.
+            : scores individual articles from the submitted text. Weekly
+            coverage data stays on the other pages.
           </li>
         </ul>
         <p>
@@ -376,8 +375,7 @@ export default function AboutPage() {
           When a language model is available, analysis follows a fixed rubric
           applied only to the submitted text. When it is not, the site falls
           back to a simpler keyword based method and labels the result
-          accordingly. The tool estimates framing and emphasis; it does not
-          assess factual accuracy.
+          accordingly. The tool estimates framing and emphasis.
         </p>
       </Section>
 
@@ -410,8 +408,7 @@ export default function AboutPage() {
         <p>
           The site is an analysis instrument. Coverage gaps run in both
           directions, and the presentation treats left and right blindspots
-          symmetrically. The intent is to make asymmetry visible for inspection,
-          not to rank sides or declare one narrative correct.
+          symmetrically. The intent is to make asymmetry visible for inspection.
         </p>
       </Section>
 

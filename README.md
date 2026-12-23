@@ -4,7 +4,7 @@ A media analysis web app that tracks **coverage asymmetry over time**: which new
 
 ---
 
-Most bias tools describe outlets. Blindspot Tracker describes **coverage**: when outlets on one side of the spectrum report heavily on a topic while outlets on the other largely do not, readers on the quieter side may never encounter the story in their usual feeds.
+Blindspot Tracker describes **coverage**: when outlets on one side of the spectrum report heavily on a topic, readers on the quieter side may miss the story in their usual feeds.
 
 The app offers three views:
 

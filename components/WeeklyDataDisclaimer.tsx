@@ -35,8 +35,8 @@ export function WeeklyDataDisclaimer({
       >
         <p>
           <span className="font-medium text-text-primary">Data note:</span> This
-          tool analyzes a single article and does not use the weekly coverage
-          dataset.{" "}
+          tool analyzes a single article from the submitted text. Weekly
+          coverage charts live on the other pages.{" "}
           {isLiveData ? (
             <>
               Coverage charts on other pages show{" "}
