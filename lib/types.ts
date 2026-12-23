@@ -114,6 +114,26 @@ export interface BiasDimension {
   note: string;
 }
 
+/**
+ * A substance/stance observation that is not tied to a single verbatim phrase:
+ * what coalition agenda, actor, or position the article favorably advances.
+ */
+export interface ContextualSignal {
+  observation: string;
+  lean: SpanLean;
+  rationale: string;
+}
+
+/**
+ * An organized interest / lobby / advocacy coalition whose agenda the
+ * article's framing aligns with or advances, and that group's current lean.
+ */
+export interface LobbyAlignment {
+  name: string;
+  lean: SpanLean;
+  rationale: string;
+}
+
 export interface ArticleAnalysis {
   source: {
     title: string | null;
@@ -130,6 +150,10 @@ export interface ArticleAnalysis {
   summary: string;
   dimensions: BiasDimension[];
   spans: BiasSpan[];
+  /** Substance/stance observations beyond verbatim diction. */
+  contextualSignals: ContextualSignal[];
+  /** Interest groups / lobbies whose agenda the framing advances. */
+  lobbies: LobbyAlignment[];
   /** The text that was analyzed (used to render highlights). */
   analyzedText: string;
   /** Which engine produced this analysis. */

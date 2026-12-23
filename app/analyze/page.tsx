@@ -71,8 +71,11 @@ export default function AnalyzePage() {
         <p className="mt-3 text-sm leading-relaxed text-text-secondary">
           Publication-level ratings paint every story from an outlet with the
           same brush. This analyzes a single article&apos;s political lean from
-          its own text: word choice, source selection, framing, and omission.
-          It highlights the specific phrasing driving the score.
+          its own text: word choice, source selection, framing, and omission,
+          plus the substance of which coalition&apos;s agenda, which leaders,
+          and which organized interests the article advances in the current
+          U.S. political context. It highlights the specific phrasing and
+          stance signals driving the score.
         </p>
         <WeeklyDataDisclaimer className="mt-4" scope="analyze" />
       </header>
@@ -225,6 +228,73 @@ export default function AnalyzePage() {
               ))}
             </div>
           </div>
+
+          {/* Contextual / political alignment */}
+          {result.contextualSignals.length > 0 && (
+            <div className="border border-hairline bg-surface p-5">
+              <h3 className="mb-1 font-mono text-xs uppercase tracking-widest text-text-secondary">
+                Contextual &amp; political alignment ({result.contextualSignals.length})
+              </h3>
+              <p className="mb-4 text-xs text-text-secondary">
+                Substance and stance signals, beyond wording: which side&apos;s
+                agenda, leaders, or positions the article advances.
+              </p>
+              <ul className="space-y-2">
+                {result.contextualSignals.map((s, i) => (
+                  <li
+                    key={i}
+                    className="flex items-start gap-2 border border-hairline bg-background p-3 text-sm"
+                  >
+                    <span className={cn("mt-1.5 h-2 w-2 shrink-0", LEAN_DOT[s.lean])} />
+                    <div>
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-text-secondary">
+                        {s.lean}-aligned
+                      </span>
+                      <p className="text-text-primary">{s.observation}</p>
+                      {s.rationale && (
+                        <p className="mt-0.5 text-text-secondary">{s.rationale}</p>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {/* Lobbying / interest alignment */}
+          {result.lobbies.length > 0 && (
+            <div className="border border-hairline bg-surface p-5">
+              <h3 className="mb-1 font-mono text-xs uppercase tracking-widest text-text-secondary">
+                Lobbying &amp; interest alignment ({result.lobbies.length})
+              </h3>
+              <p className="mb-4 text-xs text-text-secondary">
+                Organized interests whose agenda the article&apos;s framing
+                aligns with or advances.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {result.lobbies.map((l, i) => (
+                  <div
+                    key={i}
+                    className="border border-hairline bg-background p-3 text-sm"
+                    title={l.rationale}
+                  >
+                    <div className="flex items-center gap-2">
+                      <span className={cn("h-2 w-2 shrink-0", LEAN_DOT[l.lean])} />
+                      <span className="text-text-primary">{l.name}</span>
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-text-secondary">
+                        {l.lean}
+                      </span>
+                    </div>
+                    {l.rationale && (
+                      <p className="mt-1 max-w-xs text-xs text-text-secondary">
+                        {l.rationale}
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Flagged spans */}
           <div className="border border-hairline bg-surface p-5">

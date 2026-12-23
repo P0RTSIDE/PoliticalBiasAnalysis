@@ -99,8 +99,11 @@ export default function AboutPage() {
             <Link href="/analyze" className="text-highlight hover:underline">
               Article Bias Analyzer
             </Link>{" "}
-            scores individual articles on word choice, sourcing, framing, and
-            omission, separate from the outlet level ratings used elsewhere.
+            scores individual articles on word choice, source selection,
+            framing, and omission, and also weighs the substance of the piece:
+            which coalition&apos;s agenda, which leaders, and which organized
+            interests its framing advances. This is separate from the outlet
+            level ratings used elsewhere.
           </li>
         </ul>
       </Section>
@@ -368,8 +371,18 @@ export default function AboutPage() {
           The outlet groupings above describe where a publication sits. The
           analyzer describes a single piece of text. It returns an AllSides
           style score from far left to far right, a confidence estimate, scores
-          on four dimensions (word choice, source selection, framing, omission),
-          and highlighted phrases that contributed to the assessment.
+          on six dimensions (word choice, source selection, framing, omission,
+          political alignment, and interest and lobby alignment), highlighted
+          phrases that contributed to the assessment, and notes on the positions
+          and interest groups the article&apos;s framing aligns with.
+        </p>
+        <p>
+          The analyzer weighs substance and stance, not only vocabulary. An
+          article can read as neutral in tone yet still lean, because of the
+          agenda, leaders, or organized interests its framing advances in the
+          current U.S. political context. Political coalitions shift over time,
+          so the tool treats these alignments as context dependent and notes
+          when an alignment is contested.
         </p>
         <p>
           When a language model is available, analysis follows a fixed rubric

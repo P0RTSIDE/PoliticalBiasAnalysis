@@ -1,4 +1,11 @@
-import type { ArticleAnalysis, BiasDimension, BiasSpan } from "@/lib/types";
+import type {
+  ArticleAnalysis,
+  BiasDimension,
+  BiasSpan,
+  ContextualSignal,
+  LobbyAlignment,
+  SpanLean,
+} from "@/lib/types";
 import {
   SYSTEM_PROMPT,
   buildUserPrompt,
@@ -41,6 +48,8 @@ function coerceDimensions(input: unknown): BiasDimension[] {
     "Source selection",
     "Framing & emphasis",
     "Omission",
+    "Political alignment",
+    "Interest & lobby alignment",
   ];
   const arr = Array.isArray(input) ? input : [];
   const byName = new Map<string, BiasDimension>();
@@ -81,12 +90,42 @@ function coerceSpans(input: unknown, sourceText: string): BiasSpan[] {
   return valid;
 }
 
+const LEANS: SpanLean[] = ["left", "right", "neutral"];
+
+function coerceContextual(input: unknown): ContextualSignal[] {
+  if (!Array.isArray(input)) return [];
+  const out: ContextualSignal[] = [];
+  for (const s of input) {
+    if (!s || typeof s.observation !== "string") continue;
+    out.push({
+      observation: s.observation,
+      lean: LEANS.includes(s.lean) ? s.lean : "neutral",
+      rationale: typeof s.rationale === "string" ? s.rationale : "",
+    });
+  }
+  return out;
+}
+
+function coerceLobbies(input: unknown): LobbyAlignment[] {
+  if (!Array.isArray(input)) return [];
+  const out: LobbyAlignment[] = [];
+  for (const s of input) {
+    if (!s || typeof s.name !== "string") continue;
+    out.push({
+      name: s.name,
+      lean: LEANS.includes(s.lean) ? s.lean : "neutral",
+      rationale: typeof s.rationale === "string" ? s.rationale : "",
+    });
+  }
+  return out;
+}
+
 export async function analyzeWithLLM(
   text: string,
   title: string | null
 ): Promise<Pick<
   ArticleAnalysis,
-  "leanScore" | "leanLabel" | "confidence" | "summary" | "dimensions" | "spans" | "analyzer" | "model"
+  "leanScore" | "leanLabel" | "confidence" | "summary" | "dimensions" | "spans" | "contextualSignals" | "lobbies" | "analyzer" | "model"
 >> {
   const baseUrl = process.env.LLM_BASE_URL || "https://api.openai.com/v1";
   const model = llmModel();
@@ -124,6 +163,8 @@ export async function analyzeWithLLM(
     summary: typeof parsed.summary === "string" ? parsed.summary : "",
     dimensions: coerceDimensions(parsed.dimensions),
     spans: coerceSpans(parsed.spans, text),
+    contextualSignals: coerceContextual(parsed.contextualSignals),
+    lobbies: coerceLobbies(parsed.lobbies),
     analyzer: "llm",
     model,
   };

@@ -1,4 +1,10 @@
-import type { ArticleAnalysis, BiasSpan } from "@/lib/types";
+import type {
+  ArticleAnalysis,
+  BiasSpan,
+  ContextualSignal,
+  LobbyAlignment,
+  SpanLean,
+} from "@/lib/types";
 import { clamp, leanLabelFromScore } from "./rubric";
 
 /**
@@ -59,6 +65,46 @@ const FRAMING_VERBS = [
   "peddled",
 ];
 
+// Organized interests / lobbies and the lean their agenda currently tends to
+// align with. Used ONLY to flag presence; the heuristic cannot judge whether
+// the article frames them favorably or critically.
+const LOBBY_ENTITIES: Array<{ match: string[]; name: string; lean: SpanLean }> = [
+  { match: ["aipac", "israel lobby"], name: "Pro-Israel lobby (e.g. AIPAC)", lean: "right" },
+  { match: ["nra", "gun lobby", "gun rights"], name: "Gun lobby (e.g. NRA)", lean: "right" },
+  { match: ["fossil fuel", "oil industry", "oil and gas", "coal industry"], name: "Fossil-fuel industry", lean: "right" },
+  { match: ["defense contractor", "arms manufacturer", "military-industrial"], name: "Defense industry", lean: "right" },
+  { match: ["planned parenthood", "abortion rights", "reproductive rights"], name: "Abortion-rights groups", lean: "left" },
+  { match: ["teachers union", "teachers' union", "teacher unions"], name: "Teachers' unions", lean: "left" },
+  { match: ["environmental groups", "climate activists", "sierra club"], name: "Environmental groups", lean: "left" },
+  { match: ["pharmaceutical", "big pharma", "drug companies"], name: "Pharmaceutical lobby", lean: "neutral" },
+  { match: ["aclu"], name: "ACLU", lean: "left" },
+  { match: ["chamber of commerce"], name: "U.S. Chamber of Commerce", lean: "right" },
+];
+
+// Prominent political actors and their current coalition. Presence only; the
+// heuristic cannot tell favorable vs critical coverage.
+const ACTOR_ENTITIES: Array<{ match: string[]; name: string; lean: SpanLean }> = [
+  { match: ["trump"], name: "Donald Trump", lean: "right" },
+  { match: ["biden"], name: "Joe Biden", lean: "left" },
+  { match: ["desantis"], name: "Ron DeSantis", lean: "right" },
+  { match: ["harris"], name: "Kamala Harris", lean: "left" },
+  { match: ["netanyahu"], name: "Benjamin Netanyahu", lean: "neutral" },
+];
+
+function detectEntities(
+  text: string,
+  list: Array<{ match: string[]; name: string; lean: SpanLean }>
+): Array<{ name: string; lean: SpanLean }> {
+  const lower = text.toLowerCase();
+  const found: Array<{ name: string; lean: SpanLean }> = [];
+  for (const e of list) {
+    if (e.match.some((m) => lower.includes(m))) {
+      found.push({ name: e.name, lean: e.lean });
+    }
+  }
+  return found;
+}
+
 function findSpans(
   text: string,
   terms: string[],
@@ -91,7 +137,7 @@ export function analyzeHeuristic(
   _title: string | null
 ): Pick<
   ArticleAnalysis,
-  "leanScore" | "leanLabel" | "confidence" | "summary" | "dimensions" | "spans" | "analyzer"
+  "leanScore" | "leanLabel" | "confidence" | "summary" | "dimensions" | "spans" | "contextualSignals" | "lobbies" | "analyzer"
 > {
   const left = findSpans(
     text,
@@ -125,6 +171,23 @@ export function analyzeHeuristic(
 
   const spans = [...left.spans, ...right.spans, ...framing.spans];
 
+  // Presence-only entity/lobby detection (does not affect leanScore).
+  const HEURISTIC_NOTE =
+    "Detected by name only. The keyword fallback cannot tell whether the article frames this favorably or critically, so it does not affect the score.";
+  const actors = detectEntities(text, ACTOR_ENTITIES);
+  const lobbyHits = detectEntities(text, LOBBY_ENTITIES);
+
+  const contextualSignals: ContextualSignal[] = actors.map((a) => ({
+    observation: `Mentions ${a.name}`,
+    lean: a.lean,
+    rationale: HEURISTIC_NOTE,
+  }));
+  const lobbies: LobbyAlignment[] = lobbyHits.map((l) => ({
+    name: l.name,
+    lean: l.lean,
+    rationale: HEURISTIC_NOTE,
+  }));
+
   return {
     leanScore,
     leanLabel: leanLabelFromScore(leanScore),
@@ -135,11 +198,15 @@ export function analyzeHeuristic(
         : `Keyword fallback found ${left.hits} left-coded and ${right.hits} right-coded term(s), plus ${framing.hits} loaded framing verb(s).`,
     dimensions: [
       { name: "Word choice", score: lexScore, note: `${total} loaded term(s) detected.` },
-      { name: "Source selection", score: 0, note: "Not assessed by the heuristic." },
+      { name: "Source selection", score: 0, note: "Not assessed by the keyword fallback." },
       { name: "Framing & emphasis", score: framingScore, note: `${framing.hits} loaded verb(s).` },
-      { name: "Omission", score: 0, note: "Not assessed by the heuristic." },
+      { name: "Omission", score: 0, note: "Not assessed by the keyword fallback." },
+      { name: "Political alignment", score: 0, note: "Not assessed by the keyword fallback." },
+      { name: "Interest & lobby alignment", score: 0, note: "Not assessed by the keyword fallback." },
     ],
     spans,
+    contextualSignals,
+    lobbies,
     analyzer: "heuristic",
   };
 }
