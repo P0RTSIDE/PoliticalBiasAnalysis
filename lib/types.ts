@@ -134,6 +134,50 @@ export interface LobbyAlignment {
   rationale: string;
 }
 
+// --- Factuality / claim checking -------------------------------------------
+
+export type ClaimVerdict =
+  | "supported"
+  | "disputed"
+  | "unsupported"
+  | "needs_context"
+  | "opinion";
+
+/** Who or what would plausibly benefit if a questionable claim were accepted. */
+export interface ClaimBeneficiary {
+  name: string;
+  lean: SpanLean;
+  /** One line on how they would benefit. Framed as potential, not proof. */
+  how: string;
+}
+
+/** An external, published fact-check matched to a claim (optional). */
+export interface FactCheckRef {
+  publisher: string;
+  title: string;
+  rating: string;
+  url: string;
+}
+
+export interface FactualClaim {
+  /** The factual claim, verbatim or lightly condensed. */
+  claim: string;
+  verdict: ClaimVerdict;
+  confidence: number;
+  reasoning: string;
+  /** Populated only for disputed/unsupported claims. */
+  beneficiaries: ClaimBeneficiary[];
+  /** Published fact-checks matched to this claim, when available. */
+  sources: FactCheckRef[];
+}
+
+export interface FactualityReport {
+  /** False when the engine could not assess claims (e.g. keyword fallback). */
+  assessed: boolean;
+  summary: string;
+  claims: FactualClaim[];
+}
+
 export interface ArticleAnalysis {
   source: {
     title: string | null;
@@ -154,6 +198,8 @@ export interface ArticleAnalysis {
   contextualSignals: ContextualSignal[];
   /** Interest groups / lobbies whose agenda the framing advances. */
   lobbies: LobbyAlignment[];
+  /** Claim-level factuality assessment. */
+  factuality: FactualityReport;
   /** The text that was analyzed (used to render highlights). */
   analyzedText: string;
   /** Which engine produced this analysis. */

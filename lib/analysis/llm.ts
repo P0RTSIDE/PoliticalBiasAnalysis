@@ -2,7 +2,11 @@ import type {
   ArticleAnalysis,
   BiasDimension,
   BiasSpan,
+  ClaimBeneficiary,
+  ClaimVerdict,
   ContextualSignal,
+  FactualClaim,
+  FactualityReport,
   LobbyAlignment,
   SpanLean,
 } from "@/lib/types";
@@ -120,12 +124,64 @@ function coerceLobbies(input: unknown): LobbyAlignment[] {
   return out;
 }
 
+const VERDICTS: ClaimVerdict[] = [
+  "supported",
+  "disputed",
+  "unsupported",
+  "needs_context",
+  "opinion",
+];
+
+function coerceBeneficiaries(input: unknown): ClaimBeneficiary[] {
+  if (!Array.isArray(input)) return [];
+  const out: ClaimBeneficiary[] = [];
+  for (const b of input) {
+    if (!b || typeof b.name !== "string") continue;
+    out.push({
+      name: b.name,
+      lean: LEANS.includes(b.lean) ? b.lean : "neutral",
+      how: typeof b.how === "string" ? b.how : "",
+    });
+  }
+  return out;
+}
+
+function coerceFactuality(input: unknown): FactualityReport {
+  const obj = (input ?? {}) as Record<string, unknown>;
+  const rawClaims = Array.isArray(obj.claims) ? obj.claims : [];
+  const claims: FactualClaim[] = [];
+  for (const c of rawClaims) {
+    if (!c || typeof c.claim !== "string") continue;
+    const verdict: ClaimVerdict = VERDICTS.includes(c.verdict)
+      ? c.verdict
+      : "needs_context";
+    // Beneficiaries only make sense for questionable claims.
+    const beneficiaries =
+      verdict === "disputed" || verdict === "unsupported"
+        ? coerceBeneficiaries(c.beneficiaries)
+        : [];
+    claims.push({
+      claim: c.claim,
+      verdict,
+      confidence: clamp(Number(c.confidence) || 0.5, 0, 1),
+      reasoning: typeof c.reasoning === "string" ? c.reasoning : "",
+      beneficiaries,
+      sources: [],
+    });
+  }
+  return {
+    assessed: true,
+    summary: typeof obj.summary === "string" ? obj.summary : "",
+    claims,
+  };
+}
+
 export async function analyzeWithLLM(
   text: string,
   title: string | null
 ): Promise<Pick<
   ArticleAnalysis,
-  "leanScore" | "leanLabel" | "confidence" | "summary" | "dimensions" | "spans" | "contextualSignals" | "lobbies" | "analyzer" | "model"
+  "leanScore" | "leanLabel" | "confidence" | "summary" | "dimensions" | "spans" | "contextualSignals" | "lobbies" | "factuality" | "analyzer" | "model"
 >> {
   const baseUrl = process.env.LLM_BASE_URL || "https://api.openai.com/v1";
   const model = llmModel();
@@ -165,6 +221,7 @@ export async function analyzeWithLLM(
     spans: coerceSpans(parsed.spans, text),
     contextualSignals: coerceContextual(parsed.contextualSignals),
     lobbies: coerceLobbies(parsed.lobbies),
+    factuality: coerceFactuality(parsed.factuality),
     analyzer: "llm",
     model,
   };

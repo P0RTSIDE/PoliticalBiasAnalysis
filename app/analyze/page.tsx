@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { ArticleAnalysis, BiasSpan } from "@/lib/types";
+import type { ArticleAnalysis, BiasSpan, ClaimVerdict } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { LeanMeter, DimensionBar } from "@/components/LeanMeter";
 import { HighlightedText } from "@/components/HighlightedText";
@@ -21,6 +21,22 @@ const LEAN_DOT: Record<BiasSpan["lean"], string> = {
   left: "bg-left-blindspot",
   right: "bg-right-blindspot",
   neutral: "bg-highlight",
+};
+
+const VERDICT_LABEL: Record<ClaimVerdict, string> = {
+  supported: "Well supported",
+  disputed: "Disputed",
+  unsupported: "Unsupported",
+  needs_context: "Needs context",
+  opinion: "Opinion",
+};
+
+const VERDICT_STYLE: Record<ClaimVerdict, string> = {
+  supported: "border-left-blindspot/40 text-left-blindspot",
+  disputed: "border-right-blindspot/40 text-right-blindspot",
+  unsupported: "border-right-blindspot/40 text-right-blindspot",
+  needs_context: "border-highlight/40 text-highlight",
+  opinion: "border-hairline text-text-secondary",
 };
 
 export default function AnalyzePage() {
@@ -75,7 +91,9 @@ export default function AnalyzePage() {
           plus the substance of which coalition&apos;s agenda, which leaders,
           and which organized interests the article advances in the current
           U.S. political context. It highlights the specific phrasing and
-          stance signals driving the score.
+          stance signals driving the score, and checks how well the
+          article&apos;s main factual claims hold up, noting who would benefit
+          if a questionable claim were believed.
         </p>
         <WeeklyDataDisclaimer className="mt-4" scope="analyze" />
       </header>
@@ -296,6 +314,110 @@ export default function AnalyzePage() {
             </div>
           )}
 
+          {/* Factuality check */}
+          {result.factuality.assessed && result.factuality.claims.length > 0 && (
+            <div className="border border-hairline bg-surface p-5">
+              <h3 className="mb-1 font-mono text-xs uppercase tracking-widest text-text-secondary">
+                Factuality check ({result.factuality.claims.length})
+              </h3>
+              <p className="mb-4 text-xs text-text-secondary">
+                How well the article&apos;s main factual claims hold up. For
+                disputed or unsupported claims, this notes who would plausibly
+                benefit if the claim were believed. Beneficiaries show incentive
+                overlap only, not proof of intent.
+              </p>
+              {result.factuality.summary && (
+                <p className="mb-4 text-sm leading-relaxed text-text-secondary">
+                  {result.factuality.summary}
+                </p>
+              )}
+              <ul className="space-y-3">
+                {result.factuality.claims.map((c, i) => (
+                  <li
+                    key={i}
+                    className="border border-hairline bg-background p-3 text-sm"
+                  >
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span
+                        className={cn(
+                          "border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider",
+                          VERDICT_STYLE[c.verdict]
+                        )}
+                      >
+                        {VERDICT_LABEL[c.verdict]}
+                      </span>
+                      <span className="font-mono text-[10px] text-text-secondary">
+                        {Math.round(c.confidence * 100)}% confidence
+                      </span>
+                    </div>
+                    <p className="mt-2 text-text-primary">
+                      &ldquo;{c.claim}&rdquo;
+                    </p>
+                    {c.reasoning && (
+                      <p className="mt-1 text-text-secondary">{c.reasoning}</p>
+                    )}
+
+                    {c.beneficiaries.length > 0 && (
+                      <div className="mt-3 border-t border-hairline pt-3">
+                        <p className="font-mono text-[10px] uppercase tracking-wider text-text-secondary">
+                          Who benefits if believed
+                        </p>
+                        <ul className="mt-2 space-y-1.5">
+                          {c.beneficiaries.map((b, j) => (
+                            <li key={j} className="flex items-start gap-2">
+                              <span
+                                className={cn(
+                                  "mt-1.5 h-2 w-2 shrink-0",
+                                  LEAN_DOT[b.lean]
+                                )}
+                              />
+                              <div>
+                                <span className="text-text-primary">
+                                  {b.name}
+                                </span>
+                                <span className="ml-2 font-mono text-[10px] uppercase tracking-wider text-text-secondary">
+                                  {b.lean}
+                                </span>
+                                {b.how && (
+                                  <p className="text-text-secondary">{b.how}</p>
+                                )}
+                              </div>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+
+                    {c.sources.length > 0 && (
+                      <div className="mt-3 border-t border-hairline pt-3">
+                        <p className="font-mono text-[10px] uppercase tracking-wider text-text-secondary">
+                          Published fact-checks
+                        </p>
+                        <ul className="mt-2 space-y-1.5">
+                          {c.sources.map((s, j) => (
+                            <li key={j} className="text-xs">
+                              <a
+                                href={s.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-highlight hover:underline"
+                              >
+                                {s.publisher}: {s.rating}
+                              </a>
+                              <span className="ml-1 text-text-secondary">
+                                {s.title}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {/* Flagged spans */}
           <div className="border border-hairline bg-surface p-5">
             <h3 className="mb-1 font-mono text-xs uppercase tracking-widest text-text-secondary">
@@ -338,7 +460,9 @@ export default function AnalyzePage() {
           <p className="font-mono text-[11px] leading-relaxed text-text-secondary/70">
             Article-level estimate for U.S. political context. Scores reflect
             framing and emphasis in the submitted text; treat them as an
-            analytical signal of framing and emphasis.
+            analytical signal. Factuality verdicts assess how well each claim is
+            supported, not absolute truth, and beneficiary notes show incentive
+            overlap, not proof of intent.
           </p>
         </section>
       )}

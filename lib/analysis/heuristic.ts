@@ -137,7 +137,7 @@ export function analyzeHeuristic(
   _title: string | null
 ): Pick<
   ArticleAnalysis,
-  "leanScore" | "leanLabel" | "confidence" | "summary" | "dimensions" | "spans" | "contextualSignals" | "lobbies" | "analyzer"
+  "leanScore" | "leanLabel" | "confidence" | "summary" | "dimensions" | "spans" | "contextualSignals" | "lobbies" | "factuality" | "analyzer"
 > {
   const left = findSpans(
     text,
@@ -188,6 +188,13 @@ export function analyzeHeuristic(
     rationale: HEURISTIC_NOTE,
   }));
 
+  const factuality = {
+    assessed: false,
+    summary:
+      "Claim checking is not performed by the keyword fallback. It needs the full language model analysis.",
+    claims: [],
+  };
+
   return {
     leanScore,
     leanLabel: leanLabelFromScore(leanScore),
@@ -207,6 +214,7 @@ export function analyzeHeuristic(
     spans,
     contextualSignals,
     lobbies,
+    factuality,
     analyzer: "heuristic",
   };
 }

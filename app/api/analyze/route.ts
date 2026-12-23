@@ -72,6 +72,25 @@ export async function POST(req: Request) {
     result = analyzeHeuristic(analyzedText, title);
   }
 
+  // Optional: ground questionable claims in published fact-checks.
+  try {
+    const { isFactCheckConfigured, fetchFactChecks } = await import(
+      "@/lib/analysis/factcheck"
+    );
+    if (isFactCheckConfigured() && result.factuality.assessed) {
+      const toCheck = result.factuality.claims
+        .filter((c) => c.verdict === "disputed" || c.verdict === "unsupported")
+        .slice(0, 4);
+      await Promise.all(
+        toCheck.map(async (c) => {
+          c.sources = await fetchFactChecks(c.claim);
+        })
+      );
+    }
+  } catch (err) {
+    console.error("External fact-check lookup failed (ignored):", err);
+  }
+
   const analysis: ArticleAnalysis = {
     source: {
       title,

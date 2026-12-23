@@ -374,7 +374,11 @@ export default function AboutPage() {
           on six dimensions (word choice, source selection, framing, omission,
           political alignment, and interest and lobby alignment), highlighted
           phrases that contributed to the assessment, and notes on the positions
-          and interest groups the article&apos;s framing aligns with.
+          and interest groups the article&apos;s framing aligns with. It also
+          runs a claim level factuality check: it pulls out the main
+          check-worthy claims, judges how well each is supported, and for
+          disputed or unsupported claims notes who would plausibly benefit if
+          the claim were believed.
         </p>
         <p>
           The analyzer weighs substance and stance, not only vocabulary. An
@@ -388,7 +392,12 @@ export default function AboutPage() {
           When a language model is available, analysis follows a fixed rubric
           applied only to the submitted text. When it is not, the site falls
           back to a simpler keyword based method and labels the result
-          accordingly. The tool estimates framing and emphasis.
+          accordingly. The keyword fallback does not run the factuality check.
+          The tool estimates framing and emphasis. Factuality verdicts describe
+          how well a claim is supported in available reporting, not absolute
+          truth, and beneficiary notes describe incentive overlap, not proof of
+          intent. When an external fact-check source is configured, published
+          fact-checks that match a disputed claim are linked alongside it.
         </p>
       </Section>
 
