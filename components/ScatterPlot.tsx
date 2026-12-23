@@ -47,6 +47,7 @@ export function ScatterPlot({ categories }: ScatterPlotProps) {
   }));
 
   return (
+    <div className="w-full">
     <div className="w-full" style={{ height: 380 }}>
       <ResponsiveContainer width="100%" height="100%">
         <ScatterChart margin={{ top: 16, right: 24, bottom: 36, left: 8 }}>
@@ -100,6 +101,47 @@ export function ScatterPlot({ categories }: ScatterPlotProps) {
           </Scatter>
         </ScatterChart>
       </ResponsiveContainer>
+    </div>
+
+      <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-hairline pt-3 font-mono text-[11px] text-text-secondary">
+        <span className="uppercase tracking-wider text-text-secondary/70">
+          Key
+        </span>
+        <span className="inline-flex items-center gap-2">
+          <span
+            className="inline-block h-2.5 w-2.5 rounded-full"
+            style={{ backgroundColor: "#3B82F6" }}
+          />
+          More coverage on the left
+        </span>
+        <span className="inline-flex items-center gap-2">
+          <span
+            className="inline-block h-2.5 w-2.5 rounded-full"
+            style={{ backgroundColor: "#EF4444" }}
+          />
+          More coverage on the right
+        </span>
+        <span className="inline-flex items-center gap-2">
+          <span
+            className="inline-block h-2.5 w-2.5 rounded-full"
+            style={{ backgroundColor: "#6B7280" }}
+          />
+          Balanced coverage
+        </span>
+        <span className="inline-flex items-center gap-2">
+          <span className="inline-flex items-end gap-1">
+            <span
+              className="inline-block h-2 w-2 rounded-full"
+              style={{ backgroundColor: "#9CA3AF" }}
+            />
+            <span
+              className="inline-block h-3.5 w-3.5 rounded-full"
+              style={{ backgroundColor: "#9CA3AF" }}
+            />
+          </span>
+          Larger circle means more total coverage
+        </span>
+      </div>
     </div>
   );
 }
