@@ -1,6 +1,5 @@
 {
   "weeks": [
-    "2026-W33",
     "2026-W34",
     "2026-W35",
     "2026-W36",
@@ -19,11 +18,11 @@
     "2026-W49",
     "2026-W50",
     "2026-W51",
-    "2026-W52"
+    "2026-W52",
+    "2026-W53"
   ],
   "topics": {
     "Immigration": {
-      "2026-W33": "absent",
       "2026-W34": "absent",
       "2026-W35": "left-blindspot",
       "2026-W36": "balanced",
@@ -42,10 +41,10 @@
       "2026-W49": "balanced",
       "2026-W50": "balanced",
       "2026-W51": "left-blindspot",
-      "2026-W52": "balanced"
+      "2026-W52": "balanced",
+      "2026-W53": "balanced"
     },
     "Climate": {
-      "2026-W33": "absent",
       "2026-W34": "absent",
       "2026-W35": "right-blindspot",
       "2026-W36": "right-blindspot",
@@ -64,10 +63,10 @@
       "2026-W49": "right-blindspot",
       "2026-W50": "right-blindspot",
       "2026-W51": "right-blindspot",
-      "2026-W52": "right-blindspot"
+      "2026-W52": "right-blindspot",
+      "2026-W53": "right-blindspot"
     },
     "Gun Control": {
-      "2026-W33": "absent",
       "2026-W34": "absent",
       "2026-W35": "absent",
       "2026-W36": "right-blindspot",
@@ -86,10 +85,10 @@
       "2026-W49": "absent",
       "2026-W50": "right-blindspot",
       "2026-W51": "absent",
-      "2026-W52": "absent"
+      "2026-W52": "absent",
+      "2026-W53": "balanced"
     },
     "Healthcare": {
-      "2026-W33": "absent",
       "2026-W34": "absent",
       "2026-W35": "left-blindspot",
       "2026-W36": "absent",
@@ -108,10 +107,10 @@
       "2026-W49": "balanced",
       "2026-W50": "balanced",
       "2026-W51": "left-blindspot",
-      "2026-W52": "balanced"
+      "2026-W52": "balanced",
+      "2026-W53": "left-blindspot"
     },
     "Foreign Policy": {
-      "2026-W33": "absent",
       "2026-W34": "absent",
       "2026-W35": "left-blindspot",
       "2026-W36": "balanced",
@@ -130,10 +129,10 @@
       "2026-W49": "balanced",
       "2026-W50": "balanced",
       "2026-W51": "balanced",
-      "2026-W52": "left-blindspot"
+      "2026-W52": "left-blindspot",
+      "2026-W53": "right-blindspot"
     },
     "Economy": {
-      "2026-W33": "absent",
       "2026-W34": "absent",
       "2026-W35": "balanced",
       "2026-W36": "balanced",
@@ -152,10 +151,10 @@
       "2026-W49": "balanced",
       "2026-W50": "balanced",
       "2026-W51": "balanced",
-      "2026-W52": "balanced"
+      "2026-W52": "balanced",
+      "2026-W53": "balanced"
     },
     "Education": {
-      "2026-W33": "absent",
       "2026-W34": "absent",
       "2026-W35": "balanced",
       "2026-W36": "balanced",
@@ -174,10 +173,10 @@
       "2026-W49": "balanced",
       "2026-W50": "balanced",
       "2026-W51": "left-blindspot",
-      "2026-W52": "balanced"
+      "2026-W52": "balanced",
+      "2026-W53": "right-blindspot"
     },
     "Crime": {
-      "2026-W33": "absent",
       "2026-W34": "absent",
       "2026-W35": "left-blindspot",
       "2026-W36": "left-blindspot",
@@ -196,10 +195,10 @@
       "2026-W49": "balanced",
       "2026-W50": "left-blindspot",
       "2026-W51": "left-blindspot",
-      "2026-W52": "left-blindspot"
+      "2026-W52": "left-blindspot",
+      "2026-W53": "absent"
     },
     "Science": {
-      "2026-W33": "absent",
       "2026-W34": "absent",
       "2026-W35": "right-blindspot",
       "2026-W36": "absent",
@@ -218,10 +217,10 @@
       "2026-W49": "absent",
       "2026-W50": "left-blindspot",
       "2026-W51": "right-blindspot",
-      "2026-W52": "right-blindspot"
+      "2026-W52": "right-blindspot",
+      "2026-W53": "absent"
     },
     "Local Politics": {
-      "2026-W33": "absent",
       "2026-W34": "absent",
       "2026-W35": "left-blindspot",
       "2026-W36": "left-blindspot",
@@ -240,10 +239,10 @@
       "2026-W49": "left-blindspot",
       "2026-W50": "left-blindspot",
       "2026-W51": "left-blindspot",
-      "2026-W52": "left-blindspot"
+      "2026-W52": "left-blindspot",
+      "2026-W53": "left-blindspot"
     },
     "International": {
-      "2026-W33": "absent",
       "2026-W34": "absent",
       "2026-W35": "left-blindspot",
       "2026-W36": "right-blindspot",
@@ -262,10 +261,10 @@
       "2026-W49": "balanced",
       "2026-W50": "right-blindspot",
       "2026-W51": "left-blindspot",
-      "2026-W52": "left-blindspot"
+      "2026-W52": "left-blindspot",
+      "2026-W53": "right-blindspot"
     },
     "Religion": {
-      "2026-W33": "absent",
       "2026-W34": "absent",
       "2026-W35": "balanced",
       "2026-W36": "balanced",
@@ -284,7 +283,8 @@
       "2026-W49": "balanced",
       "2026-W50": "balanced",
       "2026-W51": "left-blindspot",
-      "2026-W52": "left-blindspot"
+      "2026-W52": "left-blindspot",
+      "2026-W53": "right-blindspot"
     }
   }
 }
